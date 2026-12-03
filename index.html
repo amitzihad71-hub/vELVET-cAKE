@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Cocoa — Artisanal Chocolate Cakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1c1c18",
+            "inverse-primary": "#e9bda7",
+            "on-primary-fixed": "#2d1608",
+            "outline": "#82746e",
+            "primary": "#250f03",
+            "inverse-on-surface": "#f4f0ea",
+            "secondary": "#7c5816",
+            "surface-container-highest": "#e6e2dc",
+            "on-secondary-fixed-variant": "#614000",
+            "surface-tint": "#795745",
+            "secondary-fixed": "#ffddaf",
+            "surface-bright": "#fdf9f3",
+            "error-container": "#ffdad6",
+            "outline-variant": "#d4c3bc",
+            "on-secondary-fixed": "#281800",
+            "primary-container": "#3d2314",
+            "surface-container": "#f1ede7",
+            "inverse-surface": "#31302d",
+            "surface-container-high": "#ebe8e2",
+            "on-surface-variant": "#50443f",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#451f06",
+            "surface-dim": "#dddad4",
+            "on-secondary-container": "#795513",
+            "on-tertiary-container": "#be8363",
+            "secondary-container": "#fecc80",
+            "on-background": "#1c1c18",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#af8874",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#331100",
+            "surface-container-low": "#f7f3ed",
+            "tertiary": "#290d00",
+            "on-primary-fixed-variant": "#5e402f",
+            "surface-variant": "#e6e2dc",
+            "primary-fixed": "#ffdbca",
+            "secondary-fixed-dim": "#efbe74",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#693b20",
+            "surface": "#fdf9f3",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#e9bda7",
+            "tertiary-fixed-dim": "#fbb894",
+            "tertiary-fixed": "#ffdbca",
+            "background": "#fdf9f3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "3rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Playfair Display"],
+            "body-sm": ["DM Sans"],
+            "label-lg": ["DM Sans"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "label-sm": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Playfair Display"],
+            "title-md": ["DM Sans"],
+            "headline-lg": ["Playfair Display"],
+            "display-lg-mobile": ["Playfair Display"]
+          },
+          "fontSize": {
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+  <!-- Preloader Curtain -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader-inner">
+      <span class="preloader-eyebrow">Atelier Patisserie</span>
+      <h2 class="preloader-title">Tempering the Ganache</h2>
+      <div class="preloader-bar-track">
+        <div id="preloader-bar" class="preloader-bar-fill"></div>
+      </div>
+      <div class="preloader-meta">
+        <span id="preloader-percent">0%</span>
+        <span id="preloader-count">0 / 118 frames</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Transparent Navigation Bar -->
+  <header id="site-nav" class="site-nav" role="banner">
+    <div class="site-nav-inner">
+      <a href="#scroll-stage" class="brand" id="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>VELVET COCOA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="#ingredients">Ingredients</a>
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-link" href="#our-story">Our Story</a>
+        <a class="nav-link" href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="autoplay-btn" class="pill-btn" type="button" aria-pressed="false">
+          <span class="btn-icon" id="autoplay-icon" aria-hidden="true">▶</span>
+          <span id="autoplay-label">Auto-Scroll</span>
+        </button>
+        <a href="#menu" class="pill-btn pill-btn--cta">Order Now</a>
+        <button id="mobile-menu-btn" class="pill-btn mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile Navigation" hidden>
+      <a class="mobile-nav-link" href="#ingredients">Ingredients</a>
+      <a class="mobile-nav-link" href="#menu">Menu</a>
+      <a class="mobile-nav-link" href="#our-story">Our Story</a>
+      <a class="mobile-nav-link" href="#reviews">Reviews</a>
+      <a class="mobile-nav-link mobile-nav-link--cta" href="#menu">Order Now</a>
+    </nav>
+  </header>
+
+  <!-- Sticky Scroll Animation Stage -->
+  <section id="scroll-stage" class="scroll-stage" aria-label="Chocolate cake formation scroll animation">
+    <div class="sticky-viewport">
+      <canvas id="frame-canvas"></canvas>
+      <div class="vignette-overlay" aria-hidden="true"></div>
+
+      <!-- Story Beat 0: Top Heading & Subheading (fades out by 30% scroll) -->
+      <div class="story-beat story-beat--top" data-start="0" data-end="0.30">
+        <h1 class="display-title">Velvet Cocoa</h1>
+        <p class="lead">The taste of Bangladesh</p>
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll</span>
+          <div class="scroll-cue-line"></div>
+        </div>
+      </div>
+
+      <!-- Story Beat 1: Milk Collision -->
+      <div class="story-beat story-beat--left" data-start="0.32" data-end="0.54">
+        <span class="beat-index">01 / The Collision</span>
+        <h2 class="beat-title">Chilled Cream<br />Vortex</h2>
+        <p class="beat-copy">Twin ribbons of velvety cream converge through warm espresso mist, suspended at the moment of impact.</p>
+      </div>
+
+      <!-- Story Beat 2: Cake Emergence -->
+      <div class="story-beat story-beat--right" data-start="0.58" data-end="0.82">
+        <span class="beat-index">02 / The Rise</span>
+        <h2 class="beat-title">Triple-Layer<br />Ganache</h2>
+        <p class="beat-copy">Out of the crown splash rises tender cocoa sponge crowned in glossy 70% dark chocolate drip.</p>
+      </div>
+
+      <!-- Interactive Scrub / Telemetry HUD -->
+      <div class="hud" aria-label="Animation progress controls">
+        <span class="hud-frame" id="hud-frame">001 / 118</span>
+        <div class="hud-scrubber" id="hud-scrubber" role="slider" tabindex="0" aria-label="Scrub animation frame" aria-valuemin="1" aria-valuemax="118" aria-valuenow="1">
+          <div class="hud-scrubber-fill" id="hud-scrubber-fill"></div>
+          <div class="hud-scrubber-thumb" id="hud-scrubber-thumb"></div>
+        </div>
+        <span class="hud-percent" id="hud-percent">0%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Remaining Sections from Sweet Cocoa Website -->
+  <main class="bg-background text-on-background">
+    <section class="w-full bg-surface-container-low py-16 lg:py-24" id="ingredients">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 lg:mb-16">
+          <p class="font-label-sm text-label-sm text-secondary mb-2">Artisanal Craftsmanship</p>
+          <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
+            Three Pillars of Pure Cocoa
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-2xl">eco</span>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Single-Origin</span>
+              <h3 class="font-headline-sm text-headline-sm text-primary">70% Single-Origin Dark Cocoa</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Ethically harvested cacao beans roasted in small batches to preserve deep, fruity undertones and a lingering, bittersweet finish.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between font-label-sm text-label-sm text-secondary">
+              <span>Origin: Ecuadorian Arriba</span>
+              <span>70% Cacao</span>
+            </div>
+          </article>
+          <article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-2xl">water_drop</span>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Silky Texture</span>
+              <h3 class="font-headline-sm text-headline-sm text-primary">Silky Ganache &amp; Milk Splash Cream</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Emulsified with pasture-raised heavy cream and cultured butter, creating a mirror-like glaze that melts effortlessly on the palate.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between font-label-sm text-label-sm text-secondary">
+              <span>Whipped Fresh Daily</span>
+              <span>Velvet Finish</span>
+            </div>
+          </article>
+          <article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-2xl">layers</span>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Hand-Finished</span>
+              <h3 class="font-headline-sm text-headline-sm text-primary">Hand-Shaved Chocolate Curls</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Tempered couverture chocolate, delicately shaved by hand and crowned atop each cake for an inviting snap and dramatic silhouette.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between font-label-sm text-label-sm text-secondary">
+              <span>Tempered Couverture</span>
+              <span>Crisp &amp; Delicate</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24" id="menu">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+        <div class="max-w-xl">
+          <p class="font-label-sm text-label-sm text-secondary mb-2">Bespoke Sizing</p>
+          <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
+            Select Your Cake Size
+          </h2>
+        </div>
+        <div class="flex items-center gap-6 bg-surface-container-low px-5 py-3 rounded-xl">
+          <div>
+            <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Cocoa Intensity</span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+            </div>
+          </div>
+          <div class="h-8 w-px bg-outline-variant/50"></div>
+          <div>
+            <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Sweetness</span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8" id="size-cards">
+        <div class="size-card bg-surface-container-low p-8 rounded-xl border border-transparent transition-all duration-200 flex flex-col justify-between space-y-8" data-price="$68" data-size="Classic 6-inch">
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-headline-sm text-headline-sm text-primary">Classic 6-inch</h3>
+              <span class="font-headline-sm text-headline-sm text-primary">$68</span>
+            </div>
+            <p class="font-label-lg text-label-lg text-secondary">Serves 6–8 guests</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              Three tender sponge layers enrobed in signature dark ganache. Ideal for intimate dinners and thoughtful gifting.
+            </p>
+          </div>
+          <button class="select-size-btn w-full py-3 px-5 rounded-lg border border-primary-container text-primary-container font-label-lg text-label-lg hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+            Select Size
+          </button>
+        </div>
+        <div class="size-card bg-surface-container-lowest p-8 rounded-xl border-2 border-secondary shadow-md transition-all duration-200 flex flex-col justify-between space-y-8 relative" data-price="$94" data-size="Celebration 8-inch">
+          <span class="absolute -top-3 left-8 bg-secondary text-on-secondary px-3 py-0.5 rounded-lg font-label-sm text-label-sm">
+            Most Popular
+          </span>
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-headline-sm text-headline-sm text-primary">Celebration 8-inch</h3>
+              <span class="font-headline-sm text-headline-sm text-primary">$94</span>
+            </div>
+            <p class="font-label-lg text-label-lg text-secondary">Serves 12–16 guests</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              Our signature centerpiece with generous chocolate curls and rich ganache ribbons, crafted for birthdays and milestones.
+            </p>
+          </div>
+          <button class="select-size-btn w-full py-3 px-5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-tertiary-container active:scale-95 transition-all duration-200" type="button">
+            Selected — $94
+          </button>
+        </div>
+        <div class="size-card bg-surface-container-low p-8 rounded-xl border border-transparent transition-all duration-200 flex flex-col justify-between space-y-8" data-price="$128" data-size="Grand 10-inch">
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-headline-sm text-headline-sm text-primary">Grand 10-inch</h3>
+              <span class="font-headline-sm text-headline-sm text-primary">$128</span>
+            </div>
+            <p class="font-label-lg text-label-lg text-secondary">Serves 20–25 guests</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              An abundant, showstopping patisserie creation designed for weddings, galas, and grand family gatherings.
+            </p>
+          </div>
+          <button class="select-size-btn w-full py-3 px-5 rounded-lg border border-primary-container text-primary-container font-label-lg text-label-lg hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+            Select Size
+          </button>
+        </div>
+      </div>
+      <div class="mt-8 hidden bg-surface-container-high border border-outline-variant rounded-xl px-6 py-4 flex items-center justify-between" id="order-toast">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          <p class="font-body-md text-body-md text-primary" id="order-toast-text"></p>
+        </div>
+        <a class="font-label-lg text-label-lg text-secondary border-b border-secondary" href="#footer-newsletter">Reserve Pickup</a>
+      </div>
+    </section>
+
+    <section class="w-full bg-surface-container-low py-16 lg:py-24" id="our-story">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1">
+            <div class="rounded-xl overflow-hidden bg-surface-container shadow-md">
+              <img alt="An artisanal pastry chef in a warm, sunlit European chocolatier kitchen carefully shaving dark chocolate curls over a glossy ganache cake." class="w-full h-auto object-cover aspect-[4/3]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXi-ydoX-Km1Ijh03QxYW6tjNl3QjeFwratKfztwNNahvrWESJEBlFR5lmR07mWGyKfj8UWgnjPERri3zoy1X2IpT0v9yj1hesay-7h1jFoiNjD7Esf9_dZ7m5udMCyLnBBb58xAHpE_23TfIGZmtfMVSNqSyINsalQ4RdmyAj6UJeI85zk3-KCEwsjTL8nuw_tp2M8fv_ksGWbduoxSpGE2IE7DzmY6wvUCIS10xF" />
+            </div>
+          </div>
+          <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+            <p class="font-label-sm text-label-sm text-secondary">Our Story</p>
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
+              Small-Batch Patisserie, Rooted in Patience
+            </h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">
+              Sweet Cocoa began with a simple conviction: a chocolate cake should taste as pure as the cacao bean itself. We bake exclusively in small batches each morning, allowing our ganache to rest until it reaches a satin-smooth sheen.
+            </p>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Every sponge is balanced with a whisper of espresso and sea salt to elevate the natural complexity of single-origin chocolate—never overly sweet, always deeply comforting.
+            </p>
+            <div class="pt-4 grid grid-cols-2 gap-6 border-t border-outline-variant/40">
+              <div>
+                <p class="font-headline-md text-headline-md text-primary">100%</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Single-Origin Cacao</p>
+              </div>
+              <div>
+                <p class="font-headline-md text-headline-md text-primary">24h</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Ganache Resting Time</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24" id="reviews">
+      <div class="text-center max-w-2xl mx-auto mb-12 lg:mb-16">
+        <p class="font-label-sm text-label-sm text-secondary mb-2">Guest Impressions</p>
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">
+          Savored at Every Table
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-secondary">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface">
+              “The ganache is impossibly silky without feeling heavy. We ordered the Celebration 8-inch for our anniversary dinner and every single guest asked where it came from.”
+            </p>
+          </div>
+          <div class="pt-4 border-t border-outline-variant/40">
+            <p class="font-title-md text-title-md text-primary">claire Vance</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Celebration 8-inch</p>
+          </div>
+        </article>
+        <article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-secondary">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface">
+              “You can immediately taste the quality of the 70% dark cocoa. The hand-shaved curls add such a refined texture—truly European patisserie caliber.”
+            </p>
+          </div>
+          <div class="pt-4 border-t border-outline-variant/40">
+            <p class="font-title-md text-title-md text-primary">Marcus Thorne</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Classic 6-inch</p>
+          </div>
+        </article>
+        <article class="bg-surface-container-lowest p-8 rounded-xl shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-secondary">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface">
+              “Ordered the Grand 10-inch for a gallery opening. It arrived looking like a sculpture and tasted even better. Rich, balanced, and unforgettable.”
+            </p>
+          </div>
+          <div class="pt-4 border-t border-outline-variant/40">
+            <p class="font-title-md text-title-md text-primary">Elena Rostova</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Grand 10-inch</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full bg-surface-container-low dark:bg-inverse-surface" id="footer-newsletter">
+    <div class="w-full max-w-7xl mx-auto px-8 py-12 flex flex-col md:flex-row justify-between items-start gap-8">
+      <div class="space-y-4 max-w-sm">
+        <a class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary" href="#">Sweet Cocoa</a>
+        <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+          Artisanal single-origin chocolate cakes, baked fresh in small batches.
+        </p>
+        <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant pt-2">© 2025 Sweet Cocoa. All rights reserved.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-10 gap-y-3">
+        <a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#our-story">Our Story</a>
+        <a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#ingredients">Ingredients</a>
+        <a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#menu">Menu</a>
+        <a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#reviews">Reviews</a>
+        <a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Privacy Policy</a>
+        <a class="text-on-surface-variant dark:text-surface-variant font-body-sm text-body-sm hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Terms of Service</a>
+      </div>
+      <div class="w-full md:w-auto max-w-sm space-y-3">
+        <p class="font-label-sm text-label-sm text-primary dark:text-inverse-primary">Tasting Room Notes</p>
+        <form class="flex items-center gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input class="w-full sm:w-56 bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0" placeholder="Your email address" required="" type="email" />
+          <button class="bg-primary-container text-on-primary px-4 py-2.5 rounded-lg font-label-lg text-label-lg hover:bg-tertiary-container active:scale-95 transition-all duration-200" type="submit">
+            Join
+          </button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('.size-card');
+      const toast = document.getElementById('order-toast');
+      const toastText = document.getElementById('order-toast-text');
+
+      cards.forEach((card) => {
+        const btn = card.querySelector('.select-size-btn');
+        btn.addEventListener('click', () => {
+          cards.forEach((c) => {
+            c.classList.remove('bg-surface-container-lowest', 'border-2', 'border-secondary', 'shadow-md');
+            c.classList.add('bg-surface-container-low', 'border', 'border-transparent');
+            const b = c.querySelector('.select-size-btn');
+            b.classList.remove('bg-primary-container', 'text-on-primary', 'hover:bg-tertiary-container');
+            b.classList.add('border', 'border-primary-container', 'text-primary-container', 'hover:bg-surface-container-high');
+            b.textContent = 'Select Size';
+          });
+
+          card.classList.remove('bg-surface-container-low', 'border', 'border-transparent');
+          card.classList.add('bg-surface-container-lowest', 'border-2', 'border-secondary', 'shadow-md');
+          btn.classList.remove('border', 'border-primary-container', 'text-primary-container', 'hover:bg-surface-container-high');
+          btn.classList.add('bg-primary-container', 'text-on-primary', 'hover:bg-tertiary-container');
+
+          const sizeName = card.getAttribute('data-size');
+          const price = card.getAttribute('data-price');
+          btn.textContent = `Selected — ${price}`;
+
+          toastText.textContent = `${sizeName} (${price}) selected for your Sweet cocoa order.`;
+          toast.classList.remove('hidden');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
